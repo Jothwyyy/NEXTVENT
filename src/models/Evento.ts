@@ -39,7 +39,6 @@ const eventoSchema = new Schema(
       type: Schema.Types.ObjectId,
       ref: "Usuario",
       required: true,
-      index: true,
     },
     fechaInicio: {
       type: Date,
@@ -68,10 +67,23 @@ const eventoSchema = new Schema(
         message: "La capacidad debe ser un número entero.",
       },
     },
+    cuposOcupados: {
+      type: Number,
+      min: 0,
+      validate: Number.isSafeInteger,
+      default: 0,
+      required: true,
+    },
     estado: {
       type: String,
       enum: ["borrador", "publicado", "cancelado", "finalizado"],
       default: "borrador",
+      required: true,
+    },
+    visibilidad: {
+      type: String,
+      enum: ["publico", "invitacion"] as const,
+      default: "publico",
       required: true,
     },
     categorias: {
@@ -81,11 +93,13 @@ const eventoSchema = new Schema(
   },
   {
     timestamps: true,
+    optimisticConcurrency: true,
   },
 );
 
-eventoSchema.index({ estado: 1, fechaInicio: 1 });
+eventoSchema.index({ estado: 1, fechaInicio: 1, _id: 1 });
+eventoSchema.index({ organizador: 1, fechaInicio: 1, _id: 1 });
 
 export type EventoData = InferSchemaType<typeof eventoSchema>
 
-export const Evento = model("Evento", eventoSchema)
+export const Evento = model("Evento", eventoSchema, "Evento")

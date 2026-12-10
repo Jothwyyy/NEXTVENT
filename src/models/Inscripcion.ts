@@ -20,6 +20,11 @@ const inscripcionSchema = new Schema(
       default: "confirmada",
       required: true,
     },
+    confirmadaEn: Date,
+    canceladaEn: Date,
+    qrHuella: { type: String, select: false },
+    qrCifrado: { type: String, select: false },
+    qrUsadoEn: Date,
   },
   {
     timestamps: true,
@@ -27,7 +32,10 @@ const inscripcionSchema = new Schema(
 );
 
 inscripcionSchema.index({ usuario: 1, evento: 1 }, { unique: true });
+inscripcionSchema.index({ usuario: 1, updatedAt: -1, _id: -1 });
+inscripcionSchema.index({ evento: 1, _id: 1 });
+inscripcionSchema.index({ qrHuella: 1 }, { unique: true, partialFilterExpression: { qrHuella: { $type: "string" } } });
 
 export type InscripcionData = InferSchemaType<typeof inscripcionSchema>
 
-export const Inscripcion = model("Inscripcion", inscripcionSchema)
+export const Inscripcion = model("Inscripcion", inscripcionSchema, "Inscripcion")
