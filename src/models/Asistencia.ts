@@ -14,6 +14,17 @@ const asistenciaSchema = new Schema(
       default: Date.now,
       required: true,
     },
+    validadaPor: {
+      type: Schema.Types.ObjectId,
+      ref: "Usuario",
+      required: true,
+    },
+    metodo: {
+      type: String,
+      enum: ["qr", "manual"] as const,
+      default: "qr",
+      required: true,
+    },
   },
   {
     timestamps: true,
@@ -22,4 +33,4 @@ const asistenciaSchema = new Schema(
 
 export type AsistenciaData = InferSchemaType<typeof asistenciaSchema>
 
-export const Asistencia = model("Asistencia", asistenciaSchema)
+export const Asistencia = model("Asistencia", asistenciaSchema, "Asistencia")

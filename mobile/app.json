@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "NEXTVENT",
+    "slug": "nextvent-mobile",
+    "version": "0.1.0",
+    "platforms": ["android", "ios"],
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f7f4ed",
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Permite a NEXTVENT escanear pases QR de eventos.", "recordAudioAndroid": false, "microphonePermission": false, "barcodeScannerEnabled": true }],
+      ["expo-image-picker", { "photosPermission": "Permite a NEXTVENT leer una imagen de un pase QR.", "cameraPermission": "Permite a NEXTVENT escanear pases QR de eventos.", "microphonePermission": false }],
+      "expo-secure-store"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.nextvent.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.nextvent.app"
+    }
+  }
+}
